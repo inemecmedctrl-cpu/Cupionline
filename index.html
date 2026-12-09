@@ -3,24 +3,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tablero de proceso</title>
 <style>
-:root{--bg:#23272b;--pn:#2f353a;--tb:#555c63;--cl:#e4e7ea;--tx:#e8ecef;--mu:#9aa5ae;--ok:#3ddc84;--up:#37b24d;--dn:#f03e3e}
+:root{--bg:#b9bec3;--pn:#dde0e3;--bd:#a3aab0;--tb:#4d555c;--tx:#1f262b;--mu:#3d464d;--ok:#2f9e44;--up:#2b8a3e;--dn:#e03131}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif;padding:14px}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto 12px}
 h1{margin:0;font-size:20px;letter-spacing:.06em}
 #est{color:var(--mu);font-size:13px}#est i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;animation:p 1.6s infinite}
 #est.off i{background:var(--dn);animation:none}@keyframes p{50%{opacity:.25}}
-#bar{height:3px;background:#3a4147;max-width:1200px;margin:0 auto 14px;overflow:hidden;border-radius:2px}#bar b{display:block;height:100%;width:0;background:var(--ok)}
+#bar{height:3px;background:var(--bd);max-width:1200px;margin:0 auto 14px;overflow:hidden;border-radius:2px}#bar b{display:block;height:100%;width:0;background:var(--ok)}
 #g{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;align-items:start}
-.pn{background:var(--pn);border:1px solid #3b4249;opacity:0;transform:translateY(10px);animation:in .5s forwards}
+.pn{background:var(--pn);border:1px solid var(--bd);opacity:0;transform:translateY(10px);animation:in .5s forwards}
 @keyframes in{to{opacity:1;transform:none}}
-.pn>h2{margin:0;background:var(--tb);font-size:13px;text-align:center;padding:6px;letter-spacing:.08em}
-.sg{display:flex;gap:8px;align-items:stretch;padding:8px;border-top:1px solid #3b4249}
-.sn{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--tb);font-size:12px;font-weight:600;padding:6px 3px;text-align:center;min-width:22px}
-.cs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px}
-.c{background:var(--cl);color:#14181c;border-radius:3px;padding:5px 8px;border:2px solid transparent}
+.pn>h2{margin:0;background:var(--tb);color:#fff;font-size:13px;text-align:center;padding:6px;letter-spacing:.08em}
+.sg{display:flex;gap:8px;align-items:stretch;padding:8px;border-top:1px solid var(--bd)}
+.sn{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--tb);color:#fff;font-size:12px;font-weight:600;padding:6px 3px;text-align:center;min-width:22px}
+.cs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px}
+.c{background:#fff;color:#14181c;border-radius:3px;padding:5px 8px;border:2px solid transparent;box-shadow:0 1px 2px #0003}
 .tg{display:block;font-size:10px;color:#5b6670;overflow-wrap:anywhere}
-.u{font-size:11px;color:#5b6670;margin-left:4px}
+.vr{display:flex;align-items:baseline;gap:4px}
 .v{font:600 18px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.v.er{color:#8a949c;font-weight:400}
+.u{font-size:11px;color:#5b6670}
+.ar{margin-left:auto;font-size:15px;font-weight:700;color:#9aa3ab}.ar.up{color:var(--up)}.ar.dn{color:var(--dn)}
 .c.up{animation:fu 1.4s}.c.dn{animation:fd 1.4s}
 @keyframes fu{0%{border-color:var(--up);background:#b2f2bb}100%{border-color:transparent}}
 @keyframes fd{0%{border-color:var(--dn);background:#ffc9c9}100%{border-color:transparent}}
@@ -30,18 +32,18 @@ h1{margin:0;font-size:20px;letter-spacing:.06em}
 <div id="bar"><b></b></div><div id="g"></div>
 <script>
 const URL_DATOS='https://cupi-644ed-default-rtdb.firebaseio.com/panel.json', CADA=30000;
-// Edita aquí qué variable va en cada bloque (t = bloque, n = subgrupo, v = variables)
+// Edita aquí qué variable va en cada bloque (t = bloque, n = subgrupo, v = códigos de variable).
+// Se buscan dentro del nombre que viene del Excel, así que el nombre puede llevar texto adicional.
 const GRUPOS=[
 {t:'REINYECCIÓN',s:[
- {n:'HP2',v:['M62-FI2870','M62-PI2875','M62-PI2873']},{n:'HP1',v:['M61-FI1870','M61-PI1875','M61-PI1873']},
- {n:'MP3',v:['M63-FI3820','M63-PI3825','M63-PI3823']},{n:'MP2',v:['M60-FI2820','M60-PI2825','M60-PI2823']},
- {n:'MP1',v:['M59-FI1820','M59-PI1825','M59-PI1823']}]},
+ {n:'MP1',v:['M59-FI1820','M59-PI1825','M59-PI1823']},{n:'MP2',v:['M60-FI2820','M60-PI2825','M60-PI2823']},
+ {n:'MP3',v:['M63-FI3820','M63-PI3825','M63-PI3823']},{n:'HP1',v:['M61-FI1870','M61-PI1875','M61-PI1873']},
+ {n:'HP2',v:['M62-FI2870','M62-PI2875','M62-PI2873']}]},
 {t:'COMPRESOR GAS DE PROCESO',s:[
  {n:'KTB3110',v:['M154-FI3155','M154-PI3157','M154-PI3152']},{n:'KTB2110',v:['M153-FI2155','M153-PI2157','M153-PI2152']},
  {n:'KBT1110',v:['M152-FI1155','M152-PI1157','M152-PI1152']}]},
 {t:'COMPRESOR G. ÁCIDO',s:[{n:'',v:['FUEL_GAS_DIS_FI2504A','ACID_GAS_COM_PI2519','ACID_GAS_COM_PI2507A']}]},
-{t:'VENTAS DE GAS',s:[{n:'CUPIAGUA',v:['Proyectada_Gas_Cupiagua']},
- {n:'CUSIANA',v:['CUSIANA_FI8401AB','CUSIANA_FQIT8401AB','CUSIANA_FQI8401AB','CUSIANA_FI8401AB']}]}
+{t:'VENTAS DE GAS',s:[{n:'CUP',v:['Proyectada_Gas_Cupiagua','CUSIANA_FI8401AB','CUSIANA_FQIT8401AB','CUSIANA_FQI8401AB','CUSIANA_FI8401AB']}]}
 ];
 const $=s=>document.querySelector(s);let els=new Map(),cur=new Map(),sig='',first=true,t0=Date.now();
 const num=v=>{if(v==null||v==='')return null;if(typeof v==='number')return isFinite(v)?v:null;
@@ -49,31 +51,35 @@ const num=v=>{if(v==null||v==='')return null;if(typeof v==='number')return isFin
 const fmt=n=>n.toLocaleString('es-CO',{maximumFractionDigits:2});
 function tween(el,a,b){const s=performance.now();(function f(t){const k=Math.min(1,(t-s)/700),e=1-Math.pow(1-k,3);
  el.textContent=fmt(a+(b-a)*e);if(k<1)requestAnimationFrame(f)})(s)}
+const unidad=n=>/(^|[-_])PI\d/.test(n)?'PSI':/(^|[-_])FQ?I(T)?\d|^Proyectada/.test(n)?'MMSCFD':'';
 function claves(vars){const c={};return vars.filter(x=>x.nombre&&String(x.nombre).trim()).map(x=>{
  c[x.nombre]=(c[x.nombre]??-1)+1;return{k:x.nombre+'#'+c[x.nombre],nombre:x.nombre,valor:x.valor}})}
-const unidad=n=>/(^|[-_])PI\d/.test(n)?'PSI':/(^|[-_])FQ?I(T)?\d|^Proyectada/.test(n)?'MMSCFD':'';
+function sinDato(v,x){v.textContent='—';v.classList.add('er');v.title=String(x.valor??'sin dato')}
 function celda(x,i){const d=document.createElement('div');d.className='c';d.style.animationDelay=i*40+'ms';
  const t=document.createElement('span');t.className='tg';t.textContent=x.nombre;
- const v=document.createElement('b');v.className='v';d.append(t,v);const un=unidad(x.nombre);
- if(un){const u=document.createElement('small');u.className='u';u.textContent=un;d.append(u)}els.set(x.k,{d,v});
- const p=num(x.valor);cur.set(x.k,p);if(p==null){v.textContent='—';v.classList.add('er')}else tween(v,0,p);return d}
+ const r=document.createElement('div');r.className='vr';const v=document.createElement('b');v.className='v';
+ const u=document.createElement('small');u.className='u';u.textContent=unidad(x.nombre);
+ const ar=document.createElement('span');ar.className='ar';ar.textContent='–';
+ r.append(v,u,ar);d.append(t,r);els.set(x.k,{d,v,ar});
+ const p=num(x.valor);cur.set(x.k,p);if(p==null)sinDato(v,x);else tween(v,0,p);return d}
 function seccion(titulo,subs,idx){const pn=document.createElement('section');pn.className='pn';pn.style.animationDelay=idx*90+'ms';
  const h=document.createElement('h2');h.textContent=titulo;pn.append(h);
  subs.forEach(s=>{if(!s.cel.length)return;const sg=document.createElement('div');sg.className='sg';
   if(s.n){const n=document.createElement('div');n.className='sn';n.textContent=s.n;sg.append(n)}
   const cs=document.createElement('div');cs.className='cs';cs.append(...s.cel);sg.append(cs);pn.append(sg)});return pn}
 function build(list){
- $('#g').textContent='';els=new Map();cur=new Map();const M=new Map(list.map(x=>[x.k,x])),usados=new Set();let i=0,idx=0;
- GRUPOS.forEach(g=>{const c={};const subs=g.s.map(s=>({n:s.n,cel:s.v.flatMap(nm=>{c[nm]=(c[nm]??-1)+1;const k=nm+'#'+c[nm];
-  if(!M.has(k))return[];usados.add(k);return[celda(M.get(k),i++)]})}));
+ $('#g').textContent='';els=new Map();cur=new Map();const usados=new Set();let i=0,idx=0;
+ GRUPOS.forEach(g=>{const subs=g.s.map(s=>({n:s.n,cel:s.v.flatMap(nm=>{
+  const x=list.find(y=>!usados.has(y.k)&&String(y.nombre).includes(nm));if(!x)return[];usados.add(x.k);return[celda(x,i++)]})}));
   if(subs.some(s=>s.cel.length))$('#g').append(seccion(g.t,subs,idx++))});
  const resto=list.filter(x=>!usados.has(x.k));
  if(resto.length)$('#g').append(seccion('OTRAS VARIABLES',[{n:'',cel:resto.map(x=>celda(x,i++))}],idx++));
 }
 function update(list){list.forEach(x=>{const e=els.get(x.k);if(!e)return;const p=num(x.valor),a=cur.get(x.k);if(p===a)return;cur.set(x.k,p);
- if(p==null){e.v.textContent='—';e.v.classList.add('er');return}
- e.v.classList.remove('er');tween(e.v,a??p,p);
- if(a!=null){e.d.classList.remove('up','dn');void e.d.offsetWidth;e.d.classList.add(p>a?'up':'dn')}})}
+ if(p==null){sinDato(e.v,x);e.ar.textContent='–';e.ar.className='ar';return}
+ e.v.classList.remove('er');e.v.title='';tween(e.v,a??p,p);
+ if(a!=null){const s=p>a;e.d.classList.remove('up','dn');void e.d.offsetWidth;e.d.classList.add(s?'up':'dn');
+  e.ar.textContent=s?'▲':'▼';e.ar.className='ar '+(s?'up':'dn');e.ar.title=s?'Subió':'Bajó'}})}
 function estado(ok,txt){const e=$('#est');e.className=ok?'':'off';e.lastChild.textContent=txt}
 async function cargar(){
  try{const r=await fetch(URL_DATOS,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
