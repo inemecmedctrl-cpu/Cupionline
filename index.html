@@ -27,7 +27,7 @@ main{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;g
 <header><h1>Panel de variables</h1><div id="est"><i></i><span>Cargando…</span></div><div id="bar"><b></b></div></header>
 <main><div class="col" id="c1"></div><div class="col" id="c2"></div></main>
 <script>
-const URL_DATOS='https://TU-PROYECTO-default-rtdb.firebaseio.com/panel.json', CADA=30000;
+const URL_DATOS='https://cupi-644ed-default-rtdb.firebaseio.com/panel.json', CADA=30000;
 // Instantánea de respaldo (se usa si datos.json aún no existe)
 const RESPALDO=[["M62-FI2870",null],["M62-PI2875",null],["M62-PI2873","683,077"],["M61-FI1870","260,0606995"],["M61-PI1875","3406,162"],["M61-PI1873","1885,275"],["M63-FI3820","305,151"],["M63-PI3825","1861,539"],["M63-PI3823","574,472"],["M60-FI2820","320,607"],["M60-PI2825","1869,231"],["M60-PI2823","571,786"],["M59-FI1820","16,5560265"],["M59-PI1825","656,4631348"],["M59-PI1823","651,9160767"],["M154-FI3155","159,692"],["M154-PI3157","615,152"],["M154-PI3152","184,666"],["M153-FI2155","113,731"],["M153-PI2157","601,815"],["M153-PI2152","188,351"],["M152-PI1157","601,991"],["M152-PI1152","188,351"],["M152-FI1155","113,578"],["Proyectada_Gas_Cupiagua","105,967"],["FUEL_GAS_DIS_FI2504A","113,731"],["ACID_GAS_COM_PI2519","601,815"],["ACID_GAS_COM_PI2507A","188,351"],["CUSIANA_FI8401AB","601,991"],["CUSIANA_FQIT8401AB","188,351"],["CUSIANA_FQI8401AB","113,578"],["CUSIANA_FI8401AB","105,967"]].map(([nombre,valor])=>({nombre,valor}));
 const $=s=>document.querySelector(s), els=new Map(), cur=new Map();
