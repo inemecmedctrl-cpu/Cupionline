@@ -81,7 +81,7 @@ function build(grupos){$('#g').textContent='';els=new Map();cur=new Map();ests=n
   if(s.unir&&gs.length){const m={u:s.unir,est:null,v:gs.flatMap(g=>{const pf=g.u.replace(/^GAS VENTAS /i,'').toLowerCase().replace(/^./,c=>c.toUpperCase());
    return g.v.map(x=>({...x,nombre:pf+' · '+x.nombre}))})};return{t:s.t,g:[m]}}
   return{t:s.t,g:gs}});
- const resto=grupos.filter(g=>!usados.has(g));if(resto.length)secs.push({t:'OTROS',g:resto});
+ const resto=grupos.filter(g=>!usados.has(g));if(resto.length)secs.push({t:'VENTAS DE GAS NODO ',g:resto});
  secs.forEach(s=>{if(!s.g.length)return;const sec=document.createElement('div');sec.className='sec';
   const h=document.createElement('h3');h.textContent=s.t;sec.append(h);s.g.forEach(g=>sec.append(panel(g,idx++)));$('#g').append(sec)})}
 function update(grupos){grupos.forEach(g=>{const e=ests.get(g.u);if(e)setEst(e,g.est);
