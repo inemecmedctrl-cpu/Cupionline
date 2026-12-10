@@ -38,12 +38,14 @@ h1{margin:0;font-size:15px;letter-spacing:.06em}
 <script>
 const URL_DATOS='https://cupi-644ed-default-rtdb.firebaseio.com/panel.json', CADA=30000;
 // Secciones del tablero: t = título, u = unidades (como aparecen en la columna C del Excel).
+// unir = junta las unidades de la sección en una sola tarjeta con ese título.
 // Las unidades que no estén aquí salen al final en la sección "OTROS".
 const SECCIONES=[
  {t:'REDUCCIÓN DE PRESIÓN',u:['KTB-1110','KTB-2110','KTB-3110']},
  {t:'REINYECCIÓN',u:['KTB-1801 MP1','KTB-2801 MP2','KTB-3801 MP3','KTB-1802 HP1','KTB-2802 HP2']},
  {t:'COMPRESORES DE GAS',u:['K-2501 GAS ACIDO','KTB-2701 TURBINA GAS VENTAS']},
- {t:'VENTAS DE GAS',u:['GAS VENTAS CUPIAGUA','GAS VENTAS CUSIANA']},
+ {t:'MEMBRANAS',u:['MEMBRANA A','MEMBRANA B','MEMBRANA C']},
+ {t:'VENTAS DE GAS',u:['GAS VENTAS CUPIAGUA','GAS VENTAS CUSIANA'],unir:'VENTAS DE GAS NODO'},
  {t:'UTILITARIOS',u:['UTILITARIOS']}
 ];
 const $=s=>document.querySelector(s);let els=new Map(),cur=new Map(),ests=new Map(),sig='',first=true,t0=Date.now();
@@ -75,8 +77,10 @@ function build(grupos){$('#g').textContent='';els=new Map();cur=new Map();ests=n
   if(g.est!==null){const e=document.createElement('span');e.className='es';setEst(e,g.est);ests.set(g.u,e);h.append(e)}
   pn.append(h);if(g.v.length){const cs=document.createElement('div');cs.className='cs';cs.append(...g.v.map(x=>celda(x,i++)));pn.append(cs)}
   return pn};
- const secs=SECCIONES.map(s=>({t:s.t,g:s.u.map(n=>M.get(n.toUpperCase())).filter(Boolean)}));
- secs.forEach(s=>s.g.forEach(g=>usados.add(g)));
+ const secs=SECCIONES.map(s=>{const gs=s.u.map(n=>M.get(n.toUpperCase())).filter(Boolean);gs.forEach(g=>usados.add(g));
+  if(s.unir&&gs.length){const m={u:s.unir,est:null,v:gs.flatMap(g=>{const pf=g.u.replace(/^GAS VENTAS /i,'').toLowerCase().replace(/^./,c=>c.toUpperCase());
+   return g.v.map(x=>({...x,nombre:pf+' · '+x.nombre}))})};return{t:s.t,g:[m]}}
+  return{t:s.t,g:gs}});
  const resto=grupos.filter(g=>!usados.has(g));if(resto.length)secs.push({t:'OTROS',g:resto});
  secs.forEach(s=>{if(!s.g.length)return;const sec=document.createElement('div');sec.className='sec';
   const h=document.createElement('h3');h.textContent=s.t;sec.append(h);s.g.forEach(g=>sec.append(panel(g,idx++)));$('#g').append(sec)})}
